@@ -1,6 +1,19 @@
 import { createServerFn } from '@tanstack/react-start'
 import { tmdb } from './tmdb.server'
-import type { MovieList } from './types'
+import type { Credits, MovieDetail, MovieList } from './types'
+
+function parseId(id: number): number {
+  if (!Number.isInteger(id) || id < 1) throw new Error('Id inválido')
+  return id
+}
+
+export const fetchMovieDetail = createServerFn({ method: 'GET' })
+  .validator(parseId)
+  .handler(({ data: id }) => tmdb<MovieDetail>(`/movie/${id}`))
+
+export const fetchMovieCredits = createServerFn({ method: 'GET' })
+  .validator(parseId)
+  .handler(({ data: id }) => tmdb<Credits>(`/movie/${id}/credits`))
 
 export const fetchPopular = createServerFn({ method: 'GET' })
   .validator((page: number) => page)

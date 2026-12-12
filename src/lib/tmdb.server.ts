@@ -1,3 +1,5 @@
+import { notFound } from '@tanstack/react-router'
+
 export async function tmdb<T>(
   path: string,
   params: Record<string, string> = {},
@@ -9,6 +11,7 @@ export async function tmdb<T>(
   url.search = new URLSearchParams({ language: 'es-ES', ...params }).toString()
 
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } })
+  if (res.status === 404) throw notFound()
   if (!res.ok) throw new Error(`TMDB respondió con estado ${res.status}`)
 
   return (await res.json()) as T
