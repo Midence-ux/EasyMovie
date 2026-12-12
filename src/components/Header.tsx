@@ -20,7 +20,13 @@ export default function Header() {
           >
             En cartelera
           </Link>
-          {/* Fase 6: aquí irá el enlace a Favoritas */}
+          <Link
+            to="/favoritos"
+            className="nav-link"
+            activeProps={{ className: 'nav-link is-active' }}
+          >
+            Favoritas
+          </Link>
         </div>
       </nav>
       <div className="marquee-bulbs" aria-hidden="true" />

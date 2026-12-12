@@ -1,5 +1,6 @@
 import type { Movie } from '../lib/types'
 import { Link } from '@tanstack/react-router'
+import FavoriteButton from './FavoriteButton'
 
 interface MovieCardProps {
   movie: Movie
@@ -44,6 +45,10 @@ export default function MovieCard({ movie }: MovieCardProps) {
           </div>
         </div>
       </Link>
+      <div className="absolute right-2 top-2">
+        <FavoriteButton movie={movie} />
+      </div>
+
     </li>
   )
 }

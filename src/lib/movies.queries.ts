@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { fetchPopular, fetchMovies, fetchMovieCredits, fetchMovieDetail } from './movie.functions'
+import { fetchFavorites } from './favorites.functions'
 
 export const popularQuery = (page: number) =>
   queryOptions({
@@ -18,6 +19,11 @@ export const moviesQuery = (filters: MovieFilters) =>
     queryKey: ['movies', 'list', filters],
     queryFn: () => fetchMovies({ data: filters }),
   })
+
+export const favoritesQuery = queryOptions({
+  queryKey: ['favorites'],
+  queryFn: () => fetchFavorites(),
+})
 
 export const movieDetailQuery = (id: number) =>
   queryOptions({

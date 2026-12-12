@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { movieCreditsQuery, movieDetailQuery } from '../../lib/movies.queries'
+import { useFavorites } from '../../lib/useFavorites'
 
 const IMAGE_BASE = 'https://image.tmdb.org/t/p'
 
@@ -43,6 +44,8 @@ function MovieDetailPage() {
   const { id } = Route.useLoaderData()
   const { data: movie } = useSuspenseQuery(movieDetailQuery(id))
   const { data: credits } = useSuspenseQuery(movieCreditsQuery(id))
+  const { isFavorite, setFavorite } = useFavorites()
+  const active = isFavorite(movie.id)
 
   const year = movie.release_date.slice(0, 4)
   const runtime = formatRuntime(movie.runtime)
@@ -107,6 +110,15 @@ function MovieDetailPage() {
               ))}
             </ul>
           )}
+
+          <button
+            type="button"
+            className="btn self-start"
+            aria-pressed={active}
+            onClick={() => setFavorite(movie, !active)}
+          >
+            {active ? 'Quitar de favoritas' : 'Agregar a favoritas'}
+          </button>
 
           <p className="max-w-prose leading-relaxed">
             {movie.overview || 'Esta película todavía no tiene sinopsis en español.'}
