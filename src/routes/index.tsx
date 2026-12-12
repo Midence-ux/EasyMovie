@@ -54,52 +54,57 @@ function HomePage() {
   }
 
   return (
-    <main className="page-wrap p-6">
-      <h1 className="mb-4 text-2xl font-bold">
-        {query ? `Resultados para "${query}"` : 'Películas populares'}
+    <main className="page-wrap pt-10">
+      <h1 className="mb-6 font-display text-4xl leading-tight text-marquee">
+        {query ? `Resultados para “${query}”` : 'En cartelera'}
       </h1>
 
       <input
         type="search"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Buscar películas..."
-        className="mb-4 w-full max-w-md"
+        placeholder="Buscar por título"
+        aria-label="Buscar películas"
+        className="search-input mb-8"
       />
 
       {isPending ? (
-        <p className="opacity-70">Cargando...</p>
+        <p className="text-dim">Buscando películas…</p>
       ) : isError ? (
-        <p className="text-red-500">
-          {error instanceof Error ? error.message : 'Error inesperado'}
+        <p className="text-alert">
+          {error instanceof Error ? error.message : 'Error inesperado'}. Recarga
+          la página para intentarlo de nuevo.
         </p>
       ) : data.results.length === 0 ? (
-        <p className="opacity-70">No se encontraron películas.</p>
+        <p className="text-dim">
+          No hay películas que coincidan con “{query}”. Prueba con otro título.
+        </p>
       ) : (
         <>
           <ul
-            className={`grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 ${
-              isFetching ? 'opacity-60' : ''
-            }`}
+            className={`grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 ${isFetching ? 'opacity-60' : ''
+              }`}
           >
             {data.results.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
           </ul>
 
-          <div className="mt-6 flex items-center justify-center gap-4">
+          <div className="mt-10 flex items-center gap-4">
             <button
               type="button"
+              className="btn"
               disabled={page <= 1}
               onClick={() => goToPage(page - 1)}
             >
               Anterior
             </button>
-            <span>
+            <span className="text-dim">
               Página {page} de {Math.min(data.total_pages, 500)}
             </span>
             <button
               type="button"
+              className="btn"
               disabled={page >= Math.min(data.total_pages, 500)}
               onClick={() => goToPage(page + 1)}
             >

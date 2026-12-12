@@ -7,25 +7,35 @@ interface MovieCardProps {
 const IMAGE_BASE = 'https://image.tmdb.org/t/p/w500'
 
 export default function MovieCard({ movie }: MovieCardProps) {
+  const year = movie.release_date.slice(0, 4)
+
   return (
-    <li className="overflow-hidden rounded-xl border">
-      {movie.poster_path ? (
-        <img
-          src={`${IMAGE_BASE}${movie.poster_path}`}
-          alt={movie.title}
-          className="aspect-[2/3] w-full object-cover"
-          loading="lazy"
-        />
-      ) : (
-        <div className="flex aspect-[2/3] items-center justify-center opacity-60">
-          Sin póster
+    <li className="flex flex-col transition-transform duration-200 hover:-translate-y-1">
+      <div className="overflow-hidden rounded-t-md bg-velvet">
+        {movie.poster_path ? (
+          <img
+            src={`${IMAGE_BASE}${movie.poster_path}`}
+            alt={`Póster de ${movie.title}`}
+            className="aspect-[2/3] w-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex aspect-[2/3] items-center justify-center p-4 text-center font-display text-xl text-dim">
+            {movie.title}
+          </div>
+        )}
+      </div>
+
+      <div className="ticket-stub flex flex-1 flex-col justify-between gap-2 rounded-b-md bg-ticket px-3 pb-3 pt-4 text-ticket-ink">
+        <p className="line-clamp-2 font-semibold leading-snug">{movie.title}</p>
+        <div className="flex items-center justify-between text-sm">
+          <span>{year || 'Sin fecha'}</span>
+          <span className="font-semibold">
+            {movie.vote_average > 0
+              ? `★ ${movie.vote_average.toFixed(1)}`
+              : 'Sin nota'}
+          </span>
         </div>
-      )}
-      <div className="p-3">
-        <p className="font-semibold">{movie.title}</p>
-        <p className="text-sm opacity-70">
-          {movie.release_date.slice(0, 4)} · ★ {movie.vote_average.toFixed(1)}
-        </p>
       </div>
     </li>
   )
